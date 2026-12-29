@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style>
+<title>Fiyaka</title>
+<meta name="claude:search" content="Kadın ve erkek hazır giyim ürünlerini Trendyol, Boyner, Beymen, Zara ve Mango'da aratan renkli site prototipi. Üyelik yok. Kıyafet fiyat karşılaştırma ve kombin.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#fafafa;--tile:#f0f0f2;--fg:#111114;--mute:#6e6e77;--line:#e6e6ea;--acc:#2f4bff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f0f12;--tile:#1b1b20;--fg:#f4f4f6;--mute:#9a9aa4;--line:#2a2a31;--acc:#8c9cff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f0f12;--tile:#1b1b20;--fg:#f4f4f6;--mute:#9a9aa4;--line:#2a2a31;--acc:#8c9cff;color-scheme:dark}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:15px/1.5 Manrope,system-ui,sans-serif;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+main{max-width:1040px;margin:auto;display:flex;flex-direction:column;gap:24px}h1,h2,h3,p{margin:0}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.logo{font:800 22px Manrope,system-ui,sans-serif;letter-spacing:-.04em}.logo b{color:var(--acc)}
+header{padding-block:32px 8px;display:flex;flex-direction:column;gap:12px}h1{font-size:clamp(34px,6.5vw,60px);font-weight:800;letter-spacing:-.045em;line-height:1.05;max-width:14ch}header p{color:var(--mute);font-size:17px}
+.bar{display:flex;gap:4px;background:var(--tile);border-radius:99px;padding:4px}button{font:600 14px Manrope,system-ui,sans-serif;cursor:pointer;background:none;color:var(--mute);border:0;border-radius:99px;padding:8px 18px}button[aria-pressed=true]{background:var(--bg);color:var(--fg);box-shadow:0 1px 4px #0002}
+input{font:inherit;width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:15px 22px}input:focus{outline:2px solid var(--acc);border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:32px 18px}.c{display:flex;flex-direction:column;gap:12px}
+.pic{aspect-ratio:4/5;border-radius:18px;background:var(--tile);display:flex;align-items:center;justify-content:center;overflow:hidden}.pic svg{width:68%;filter:drop-shadow(0 14px 14px #0003);transition:transform .25s}.c:hover .pic svg{transform:scale(1.06)}
+.in{display:flex;flex-direction:column;gap:8px}h3{font-size:16px;font-weight:700}.links{display:flex;flex-direction:column;gap:6px}a{display:flex;justify-content:space-between;gap:8px;color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600}a.best{border-color:var(--acc);color:var(--acc)}small{color:var(--mute)}a:hover,a:focus-visible{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.m{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+button.btn{background:var(--fg);color:var(--bg);padding:11px 20px}button.ghost{border:1px solid var(--line);color:var(--fg)}
+.tabs{align-self:flex-start}.panel,form{display:flex;flex-direction:column;gap:12px}.panel{border:1px solid var(--line);border-radius:18px;padding:18px}
+select,textarea{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:12px;width:100%}input[type=file],input[type=url]{border-radius:14px}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px}label.ck{flex-direction:row;align-items:center;gap:8px;font-weight:400}label.ck input{width:auto}
+.pic img{width:100%;height:100%;object-fit:cover}.look{display:flex;flex-direction:column;gap:14px}h2{font-size:24px;letter-spacing:-.03em}
+.say{color:var(--mute);font-size:13px}.chips a{border-radius:99px}.line{display:flex;justify-content:space-between;align-items:center;gap:8px}footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:16px}footer a{display:inline;border:0;padding:0;text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{padding:6px 14px}.chips button[aria-pressed=true]{background:var(--fg);color:var(--bg);box-shadow:none}.grid{align-items:start}
+</style>
+</head><body>
+<main>
+<nav><span class="logo">fiyaka<b>.</b></span><div class="bar" id="who"></div></nav>
+<header><h1>Ara, mağazanı seç.</h1><p>Aradığın ürünün hangi mağazalarda olduğunu gör, istediğine git.</p></header>
+<div class="bar tabs" id="tabs"></div>
+<input id="q" type="search" placeholder="Ürün ya da marka ara" aria-label="Ürün ara">
+<div class="grid" id="grid"></div>
+<div class="panel" id="edit" hidden></div>
+<footer>Fiyat ve stok bilgisini mağazada kontrol et. Mağazalarla resmi bir bağlantımız yoktur.</footer>
+</main>
+<script type="application/json" id="veri">{"urunler": [{"id": "levis501", "ad": "Levi's 501 Original erkek jean (00501-0101)", "kime": "e", "cizim": "p", "renk": "#4267a8", "linkler": [["Trendyol", "https://www.trendyol.com/levi-s/501-original-fit-straight-erkek-jean-pantolon-00501-0101-p-2660228"], ["Boyner", "https://www.boyner.com.tr/levis-erkek-dar-paca-straight-denim-pantolon-00501-0101-501-levisoriginal-onewas-p-770433"]]}, {"id": "lacoste1212", "ad": "Lacoste L.12.12 erkek polo tişört, lacivert", "kime": "e", "cizim": "t", "renk": "#27345f", "linkler": [["Trendyol", "https://www.trendyol.com/lacoste/l-12-12-erkek-slim-fit-lacivert-polo-p-3069265"], ["Beymen", "https://www.beymen.com/tr/p_lacoste-l1212-lacivert-polo-yaka-slim-fit-erkek-t-shirt_1354617"]]}], "kombinler": [{"id": "k1", "ad": "Klasik günlük", "kime": "e", "ids": ["lacoste1212", "levis501"]}]}</script>
+<script>
+const PRISTINE=document.documentElement.outerHTML;
+const $=i=>document.getElementById(i);
+const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x||"";if(c)e.className=c;return e};
+const art={t:"M22 8 8 18l6 12 6-3v30h24V27l6 3 6-12-14-10c-2 8-18 8-20 0z",p:"M20 8h24l4 48H36l-4-32-4 32H16z",s:"M6 36l12-12 10 10 26 8c4 2 4 8 0 10H6z",j:"M22 8 10 16 6 52h10l2-24v28h28V28l2 24h10l-4-36-12-8-10 10z",d:"M24 6h4c1 5 7 5 8 0h4l-2 18 14 34H12l14-34z",b:"M10 26h44l-4 30H14zM22 26c0-22 20-22 20 0"};
+const TUR={t:"Üst giyim",p:"Pantolon",d:"Elbise",j:"Ceket",s:"Ayakkabı",b:"Çanta"};
+const YAYIN=JSON.parse($("veri").textContent);let V=YAYIN,taslak=false;
+try{const d=JSON.parse(localStorage.getItem("fiyaka2"));if(d&&d.urunler){V=d;taslak=true}}catch(e){}
+let who="h",tab=0,duzenlenen=null,uyari="",foto="";
+const E=encodeURIComponent;
+function gorsel(u){const p=el("div","","pic");if(u.foto){const m=el("img");m.src=u.foto;m.alt=u.ad;p.append(m);return p}
+ const n="http://www.w3.org/2000/svg",v=document.createElementNS(n,"svg"),h=document.createElementNS(n,"path");v.setAttribute("viewBox","0 0 64 64");v.setAttribute("aria-hidden","true");h.setAttribute("d",art[u.cizim]);h.setAttribute("fill",u.renk);if(u.cizim==="b"){h.setAttribute("stroke",u.renk);h.setAttribute("stroke-width","3")}v.append(h);p.append(v);return p}
+function dugmeler(u){const l=el("div","","links");for(const [s,url] of u.linkler){const a=el("a");a.append(el("span",s),el("span","Ürüne git ↗"));a.href=url;a.target="_blank";a.rel="noopener";l.append(a)}return l}
+function kart(u){const c=el("div","","c");c.append(gorsel(u),el("h3",u.ad),el("p",u.linkler.length+" mağazada listeledik","say"),dugmeler(u));return c}
+const sade=t=>t.toLocaleLowerCase("tr").replace(/ı/g,"i").replace(/['’.]/g,"");
+const uyuyor=(metin,q)=>sade(q).split(/\s+/).every(k=>sade(metin).includes(k));
+function yok(q){const c=el("div","","panel");c.append(el("h2","Bu ürün henüz listemizde yok"),el("p","İstersen mağazalarda arayabilirsin. Orada satıldığını doğrulamadık."));const l=el("div","","chips"),e=encodeURIComponent(q);
+ for(const [n,u] of [["Trendyol","https://www.trendyol.com/sr?q="],["Boyner","https://www.boyner.com.tr/arama?q="],["Beymen","https://www.beymen.com/tr/search?q="],["Zara","https://www.zara.com/tr/tr/search?searchTerm="],["Mango","https://shop.mango.com/tr/tr/search?q="]]){const a=el("a",n+" ↗");a.href=u+e;a.target="_blank";a.rel="noopener";l.append(a)}c.append(l);return c}
+const uyar=k=>who==="h"||k==="h"||k===who;
+function secim(id,opts,val,degis){const b=$(id);b.replaceChildren(...opts.map(([k,n])=>{const x=el("button",n);x.setAttribute("aria-pressed",val===k);x.onclick=()=>degis(k);return x}))}
+function ciz(){const duzen=location.hash==="#duzenle";
+ secim("who",[["h","Hepsi"],["k","Kadın"],["e","Erkek"]],who,k=>{who=k;ciz()});
+ secim("tabs",[[0,"Ürünler"],[1,"Kombinler"]],tab,k=>{tab=k;ciz()});
+ $("tabs").hidden=$("grid").hidden=$("q").hidden=duzen;$("edit").hidden=!duzen;
+ if(duzen)return panel();
+ const q=$("q").value.trim();let list;
+ if(!tab){list=V.urunler.filter(u=>uyar(u.kime)&&uyuyor(u.ad,q)).map(kart);if(!list.length)list=[q?yok(q):el("p","Henüz ürün yok.")]}
+ else{list=V.kombinler.filter(k=>uyar(k.kime)&&uyuyor(k.ad,q)).map(k=>{const c=el("div","","look panel");c.append(el("h2",k.ad));for(const id of k.ids){const u=V.urunler.find(x=>x.id===id);if(u)c.append(kart(u))}return c});if(!list.length)list=[el("p","Kombin bulunamadı.")]}
+ $("q").placeholder=tab?"Kombin ara":"Marka veya ürün ara (ör. Lacoste polo)";
+ $("grid").replaceChildren(...list)}
+function kaydet(){taslak=true;uyari="Kaydedildi. Ziyaretçilerin görmesi için siteyi indirip yeniden yükle.";
+ try{localStorage.setItem("fiyaka2",JSON.stringify(V))}catch(e){uyari="Tarayıcıda yer kalmadı. Hemen 'Siteyi indir' de, yoksa değişiklikler kaybolur."}ciz()}
+function alan(ad,e){const l=el("label",ad);l.append(e);return l}
+function giris(tip,ph){const i=el("input");i.type=tip;if(ph)i.placeholder=ph;return i}
+function liste(opts){const s=el("select");opts.forEach(([v,n])=>s.add(new Option(n,v)));return s}
+function satir(ad,sil,duzelt){const d=el("div","","line"),g=el("div"),b=el("button","Sil","ghost");b.type="button";b.onclick=sil;if(duzelt){const x=el("button","Düzenle","ghost");x.type="button";x.onclick=duzelt;g.append(x," ")}g.append(b);d.append(el("span",ad),g);return d}
+function dosya(){const veri=JSON.stringify(V).replace(/</g,"\\u003c");
+ return "<!doctype html>\n"+PRISTINE.replace(/(<script type="application\/json" id="veri">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+veri+b)}
+function panel(){const p=$("edit");const kimeler=[["h","Herkes"],["k","Kadın"],["e","Erkek"]];
+ const ad=giris("text","Ürün adı"),kime=liste(kimeler),tur=liste(Object.entries(TUR)),link=el("textarea"),img=giris("file");
+ ad.required=true;link.rows=3;link.placeholder="Her satıra bir ürün linki (https://...)";img.accept="image/*";
+ img.onchange=()=>{foto="";const f=img.files[0];if(!f)return;const m=new Image();m.onload=()=>{const k=Math.min(1,700/Math.max(m.width,m.height)),c=document.createElement("canvas");c.width=m.width*k;c.height=m.height*k;c.getContext("2d").drawImage(m,0,0,c.width,c.height);foto=c.toDataURL("image/jpeg",.75);URL.revokeObjectURL(m.src)};m.src=URL.createObjectURL(f)};
+ const f1=el("form");const b1=el("button","Ürünü ekle","btn");
+ f1.append(el("h2","Ürün ekle"),alan("Ad",ad),alan("Kime",kime),alan("Tür",tur),alan("Ürün linkleri",link),alan("Fotoğraf",img),b1);
+ f1.onsubmit=e=>{e.preventDefault();const linkler=[];
+  for(const t of link.value.split(/\s+/).filter(Boolean)){let h;try{const x=new URL(t);if(x.protocol!=="https:")throw 0;h=x.hostname}catch(z){uyari="Bu link geçersiz: "+t;return $("not").textContent=uyari}
+   const s=["Trendyol","Boyner","Beymen","Zara","Mango"].find(n=>h===n.toLowerCase()+".com"||h.endsWith("."+n.toLowerCase()+".com")||h.endsWith(n.toLowerCase()+".com.tr"))||h.replace(/^www\./,"");linkler.push([s,t])}
+  if(!linkler.length){$("not").textContent="En az bir ürün linki ekle.";return}
+  const o=duzenlenen,y={id:o?o.id:"u"+Date.now(),ad:ad.value.trim(),kime:kime.value,cizim:tur.value,renk:o?o.renk:"#8a8a94",linkler,foto:foto||(o&&o.foto)||""};
+  if(o)V.urunler[V.urunler.indexOf(o)]=y;else V.urunler.unshift(y);duzenlenen=null;foto="";kaydet()};
+ if(duzenlenen){ad.value=duzenlenen.ad;kime.value=duzenlenen.kime;tur.value=duzenlenen.cizim;link.value=duzenlenen.linkler.map(x=>x[1]).join("\n");b1.textContent="Değişikliği kaydet"}
+ const kad=giris("text","Kombin adı (ör. Spor)"),kk=liste(kimeler),f2=el("form");kad.required=true;
+ const kutular=V.urunler.map(u=>{const l=el("label","","ck"),c=giris("checkbox");c.value=u.id;l.append(c,el("span",u.ad));return l});
+ f2.append(el("h2","Kombin oluştur"),alan("Ad",kad),alan("Kime",kk),...kutular,el("button","Kombini ekle","btn"));
+ f2.onsubmit=e=>{e.preventDefault();const ids=[...f2.querySelectorAll("input:checked")].map(c=>c.value);if(!ids.length){$("not").textContent="En az bir ürün işaretle.";return}
+  V.kombinler.unshift({id:"k"+Date.now(),ad:kad.value.trim(),kime:kk.value,ids});kaydet()};
+ const indir=el("button","Siteyi indir (index.html)","btn");indir.type="button";indir.onclick=()=>{const a=el("a");a.href=URL.createObjectURL(new Blob([dosya()],{type:"text/html"}));a.download="index.html";document.body.append(a);a.click();a.remove()};
+ const sifirla=el("button","Taslağı sil","ghost");sifirla.type="button";let emin=false;sifirla.onclick=()=>{if(!emin){emin=true;sifirla.textContent="Silmek için tekrar bas";return}try{localStorage.removeItem("fiyaka2")}catch(e){}location.reload()};
+ const geri=el("button","Siteye dön","ghost");geri.type="button";geri.onclick=()=>{location.hash="";};
+ const not=el("p",uyari||(taslak?"Taslağın yalnızca bu tarayıcıda duruyor.":""));not.id="not";not.setAttribute("role","status");
+ p.replaceChildren(geri,not,f1,f2,el("h2","Kombinlerim"),...V.kombinler.map(k=>satir(k.ad,()=>{V.kombinler=V.kombinler.filter(x=>x!==k);kaydet()})),el("h2","Ürünlerim"),...V.urunler.map(u=>satir(u.ad,()=>{V.urunler=V.urunler.filter(x=>x!==u);duzenlenen=null;kaydet()},()=>{duzenlenen=u;ciz();scrollTo(0,0)})),indir,sifirla)}
+$("q").oninput=ciz;addEventListener("hashchange",ciz);ciz();
+</script>
+</body></html>
